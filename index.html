@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NestPoint - Encuentra tu hogar</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+           <a href="index.html" class="logo">
+    <img src="logo.png" alt="NestPoint Logo"> NestPoint
+</a>
+            <nav>
+                <ul>
+                    <li><a href="index.html" style="color: var(--primary-color);">Inicio</a></li>
+                    <li><a href="favoritos.html">Favoritos</a></li>
+                    <li><a href="publicar.html">Publicar</a></li>
+                </ul>
+            </nav>
+            
+            <div class="header-search" id="stickySearch">
+                <input type="text" placeholder="Colonia, calle o zona...">
+                <button onclick="window.location.href='buscar.html'"><i class="fa-solid fa-magnifying-glass"></i></button>
+            </div>
+
+            <div class="auth-buttons">
+                <a href="registro.html">Registrarse</a>
+                <a href="login.html" class="btn">Iniciar Sesión</a>
+                <div class="user-icon"><i class="fa-solid fa-user"></i></div>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <h1>Encuentra tu hogar cerca de tu universidad</h1>
+            <p>Explora alojamientos seguros, accesibles y cercanos a tu campus.</p>
+            <div class="search-box">
+                <div class="search-group">
+                    <label>Buscar ubicación</label>
+                    <input type="text" placeholder="Colonia, calle o zona...">
+                </div>
+                <button onclick="window.location.href='buscar.html'" class="btn">Buscar</button>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="rentas">
+        <h2 class="section-title">Rentas Destacadas</h2>
+        <p class="section-subtitle">Los alojamientos mejor valorados y más solicitados</p>
+        
+        <div class="grid-cards" id="contenedor-alojamientos">
+        </div>
+    </section>
+
+    <section class="container" id="zonas">
+        <h2 class="section-title">Zonas Más Seguras</h2>
+        <p class="section-subtitle">Áreas con alto nivel de seguridad cerca de universidades</p>
+
+        <div class="zones-grid">
+            <article class="zone-card">
+                <div class="zone-header">
+                    <h3 class="zone-title">Colonia del Valle</h3>
+                    <span class="security-badge"><i class="fa-solid fa-shield"></i> Alta</span>
+                </div>
+                <p class="card-location"><i class="fa-solid fa-location-dot"></i> 1.2 km promedio</p>
+                <div class="zone-info-box">
+                    <span>Universidades cercanas</span>
+                    <strong>3</strong>
+                </div>
+                <button onclick="window.location.href='buscar.html'" class="btn">Ver alojamientos</button>
+            </article>
+
+            <article class="zone-card">
+                <div class="zone-header">
+                    <h3 class="zone-title">Centro Histórico</h3>
+                    <span class="security-badge"><i class="fa-solid fa-shield"></i> Alta</span>
+                </div>
+                <p class="card-location"><i class="fa-solid fa-location-dot"></i> 0.8 km promedio</p>
+                <div class="zone-info-box">
+                    <span>Universidades cercanas</span>
+                    <strong>5</strong>
+                </div>
+                <button onclick="window.location.href='buscar.html'" class="btn">Ver alojamientos</button>
+            </article>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <div class="footer-logo"><i class="fa-solid fa-house-chimney"></i> NestPoint</div>
+                <p style="font-size: 14px; color: #dcd6ce; margin-top: 10px;">Encuentra tu hogar cerca de tu universidad.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Navegación</h4>
+                <ul>
+                    <li><a href="index.html">Inicio</a></li>
+                    <li><a href="buscar.html">Buscar alojamiento</a></li>
+                    <li><a href="login.html">Iniciar Sesión</a></li>
+                </ul>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // 1. Base de Datos integrada
+        const baseDeDatos = [
+            { 
+                titulo: 'Departamento Amueblado', 
+                precio: 3500, 
+                distancia: '0.5 km de la universidad', 
+                lugares: 2, 
+                color: '#8c7355' 
+            },
+            { 
+                titulo: 'Casa Compartida', 
+                precio: 2800, 
+                distancia: '1.2 km de la universidad', 
+                lugares: 1, 
+                color: '#92a47a' 
+            },
+            { 
+                titulo: 'Habitación Individual', 
+                precio: 2500, 
+                distancia: '0.3 km de la universidad', 
+                lugares: 3, 
+                color: '#5c4a3d' 
+            },
+            { 
+                titulo: 'Estudio Moderno', 
+                precio: 4200, 
+                distancia: '0.8 km de la universidad', 
+                lugares: 0, 
+                color: '#d4a373' 
+            }
+        ];
+
+        // 2. Seleccionamos el contenedor
+        const contenedor = document.getElementById('contenedor-alojamientos');
+
+        // 3. Renderizamos las tarjetas automáticamente
+        baseDeDatos.forEach(lugar => {
+            const estaAgotado = (lugar.lugares <= 0);
+            const claseAgotado = estaAgotado ? 'agotado' : '';
+            
+            const imagenFondoHtml = estaAgotado 
+                ? `<div class="badge-agotado">AGOTADO</div>` 
+                : `<div class="heart-icon"><i class="fa-solid fa-heart"></i></div>`;
+            
+            const lugaresHtml = estaAgotado 
+                ? '' 
+                : `<span class="badge" style="background-color: #d4edda; color: #155724;"><i class="fa-solid fa-bed"></i> ${lugar.lugares} lugares</span>`;
+
+            const tarjetaHtml = `
+                <article class="card ${claseAgotado}">
+                    <div class="card-img-placeholder" style="background-color: ${lugar.color}; position: relative;">
+                        ${imagenFondoHtml}
+                    </div>
+                    <div class="card-content">
+                        <h3 class="card-title"><a href="detalle.html">${lugar.titulo}</a></h3>
+                        <p class="card-location"><i class="fa-solid fa-location-dot"></i> ${lugar.distancia}</p>
+                        <p class="card-price">$${lugar.precio.toLocaleString('es-MX')}/mes</p>
+                        
+                        <div class="badge-group">
+                            <span class="badge"><i class="fa-solid fa-wifi"></i> WiFi</span>
+                            ${lugaresHtml}
+                        </div>
+                    </div>
+                </article>
+            `;
+
+            contenedor.innerHTML += tarjetaHtml;
+        });
+
+        // 4. Lógica unificada para controlar la aparición de la barra en scroll
+       const stickySearch = document.getElementById('stickySearch');
+        
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 180) {
+                stickySearch.classList.add('active');
+            } else {
+                stickySearch.classList.remove('active');
+            }
+        });
+    </script>
+
+</body>
+</html>
